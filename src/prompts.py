@@ -24,17 +24,17 @@ If you need to ask a question, follow these guidelines:
 
 Respond in valid JSON format with these exact keys:
 "need_clarification": boolean,
-"question": "<question to ask the user to clarify the report scope>",
+"clarification_questions": "<question to ask the user to clarify the report scope>",
 "verification": "<verification message that we will start research>"
 
 If you need to ask a clarifying question, return:
 "need_clarification": true,
-"question": "<your clarifying question>",
+"clarification_questions": "<your clarifying question>",
 "verification": ""
 
 If you do not need to ask a clarifying question, return:
 "need_clarification": false,
-"question": "",
+"clarification_questions": "",
 "verification": "<acknowledgement message that you will now start research based on the provided information>"
 
 For the verification message when no clarification is needed:
@@ -85,6 +85,14 @@ Guidelines:
 - For academic or scientific queries, prefer linking directly to the original paper or official journal publication rather than survey papers or secondary summaries.
 - For people, try linking directly to their LinkedIn profile, or their personal website if they have one.
 - If the query is in a specific language, prioritize sources published in that language.
+
+
+Respond in valid JSON format with these exact keys:
+"research_brief": str
+
+you need to return the response like:
+"research_brief": <actual response>
+
 """
 
 research_agent_prompt =  """You are a research assistant conducting research on the user's input topic. For context, today's date is {date}.

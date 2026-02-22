@@ -8,7 +8,7 @@ This module implements the scoping phase of the research workflow, where we:
 The workflow uses structured output to make deterministic decisions about
 whether sufficient context exists to proceed with research.
 """
-from utils import get_today_str
+from notebooks.utils import get_today_str
 from typing_extensions import Literal
 from langchain_core.messages import AIMessage, HumanMessage, get_buffer_string
 from langgraph.types import Command
@@ -16,9 +16,9 @@ from src.prompts import clarify_with_user_instructions, transform_messages_into_
 from src.schemas.schemas_scope import ClarifyWithUserSchema, ResearchBriefSchema
 from src.states.state_scope import AgentInputState, AgentState
 from langgraph.graph import END
-from src.llm_client import get_model
+from src.llm_client import get_ollama
 
-model=get_model()
+model=get_ollama()
 
 
 
@@ -44,7 +44,7 @@ def ClarificationAgent(state: AgentState) -> Command[Literal["ResearchBriefAgent
         # If clarification is needed, end the workflow and ask user for more info
         return Command(
             goto=END,
-            update={"messages":[AIMessage(content=response.clarification_question)]}
+            update={"messages":[AIMessage(content=response.clarification_questions)]}
         )
     else:
         # If no clarification is needed, save the research brief and proceed to research phase
@@ -73,5 +73,5 @@ def ResearchBriefAgent(state: AgentState):
         ])
      # Update state with generated research brief and pass it to the supervisor
     return {
-        "reseearch_brief":response.research_brief,
+        "research_brief":response.research_brief,
         "supervisor_messages":[HumanMessage(content=f"{response.research_brief}.")]}
